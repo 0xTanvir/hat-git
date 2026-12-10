@@ -37,6 +37,31 @@ pub struct Output {
     pub summary: Option<String>,
 }
 
+/// What `describe` prints.
+#[derive(Debug, Serialize)]
+pub struct Description {
+    pub version: u32,
+    pub summary: &'static str,
+    pub settings: Vec<Setting>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct Setting {
+    pub key: &'static str,
+    #[serde(rename = "type")]
+    pub kind: Kind,
+    pub label: &'static str,
+    pub help: &'static str,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Kind {
+    String,
+    Path,
+    Table,
+}
+
 /// Environment changes for `hat` to apply. This tool never changes the shell itself.
 #[derive(Debug, Default, Serialize)]
 pub struct EnvDelta {
