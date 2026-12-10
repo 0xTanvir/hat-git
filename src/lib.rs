@@ -1,6 +1,6 @@
-//! `hat-git` gives each hat context its own git identity.
+//! `hat-git` gives each hat its own git identity.
 //!
-//! It never edits `~/.gitconfig`. `activate` writes a git config file into the context's state
+//! It never edits `~/.gitconfig`. `activate` writes a git config file into the hat's state
 //! directory and asks `hat` to point `GIT_CONFIG_GLOBAL` at it.
 
 use std::io::{self, IsTerminal, Write};
@@ -27,7 +27,7 @@ pub fn run(args: &Args) -> Result<()> {
             writeln!(stdout)?;
             Ok(())
         }
-        // Activation only writes a file that other shells in the same context may be using, so
+        // Activation only writes a file that other shells wearing the same hat may be using, so
         // there is nothing to undo and no reason to read the input.
         Command::Deactivate => Ok(()),
     }
@@ -37,7 +37,7 @@ fn read_input() -> Result<Input> {
     let stdin = io::stdin();
     if stdin.is_terminal() {
         bail!(
-            "expected the context as JSON on stdin; `hat` sends it, and the README shows how to do it by hand"
+            "expected the hat as JSON on stdin; `hat` sends it, and the README shows how to do it by hand"
         );
     }
 

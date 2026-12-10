@@ -1,6 +1,6 @@
 [package]
 name = "hat-git"
-description = "A hat tool that gives each context its own git identity"
+description = "A hat tool that gives each hat its own git identity"
 version = "0.1.0"
 edition = "2024"
 license = "Apache-2.0"

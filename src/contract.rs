@@ -16,7 +16,7 @@ pub const VERSION: u32 = 1;
 #[derive(Debug, Deserialize)]
 pub struct Input {
     pub version: u32,
-    pub context: Context,
+    pub hat: HatRef,
     /// The `[tools.git]` section. `hat` has already expanded `~` and `{state_dir}` in it.
     #[serde(default)]
     pub config: serde_json::Value,
@@ -24,7 +24,7 @@ pub struct Input {
 }
 
 #[derive(Debug, Deserialize)]
-pub struct Context {
+pub struct HatRef {
     pub id: String,
     pub name: String,
 }
