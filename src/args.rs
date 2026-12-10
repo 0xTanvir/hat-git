@@ -2,9 +2,9 @@
 
 use clap::{Parser, Subcommand};
 
-/// Give each hat context its own git identity.
+/// Give each hat its own git identity.
 ///
-/// `hat` runs `activate` and `deactivate` and sends the context as JSON on stdin.
+/// `hat` runs `activate` and `deactivate` and sends the hat as JSON on stdin.
 #[derive(Debug, Parser)]
 #[command(name = "hat-git", version)]
 pub struct Args {
@@ -14,7 +14,7 @@ pub struct Args {
 
 #[derive(Debug, Subcommand)]
 pub enum Command {
-    /// Write the context's git config and print the environment change that selects it
+    /// Write the hat's git config and print the environment change that selects it
     Activate,
     /// Undo activation's side effects. There are none, so this does nothing
     Deactivate,

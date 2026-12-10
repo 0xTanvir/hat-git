@@ -1,4 +1,4 @@
-//! The `[tools.git]` section of a context file.
+//! The `[tools.git]` section of a hat file.
 
 use std::path::PathBuf;
 
@@ -8,7 +8,7 @@ use serde_json::{Map, Value};
 
 use crate::gitconfig::Entry;
 
-/// What a context can say about git.
+/// What a hat can say about git.
 ///
 /// `deny_unknown_fields` makes a misspelled key fail the activation. A misspelled `user_email`
 /// that was silently ignored would leave commits with the wrong identity.

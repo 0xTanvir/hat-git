@@ -1,8 +1,8 @@
 # hat-git
 
-A [hat](https://github.com/0xTanvir/hatrack) tool that gives each context its own git identity.
-When your shell enters a context, git commits with that context's name and email and connects
-with its SSH key. When the shell leaves, git is back to what `~/.gitconfig` says.
+A [hat](https://github.com/0xTanvir/hatrack) tool that gives each hat its own git identity.
+While your shell wears a hat, git commits with that hat's name and email and connects with its
+SSH key. When the hat comes off, git is back to what `~/.gitconfig` says.
 
 `hat-git` never edits `~/.gitconfig`.
 
@@ -18,7 +18,7 @@ cargo install --path .
 
 ## Configure
 
-Add a `[tools.git]` section to a context file in `~/.config/hat/contexts/`:
+Add a `[tools.git]` section to a hat file in `~/.config/hat/hats/`:
 
 ```toml
 [tools.git]
@@ -57,8 +57,8 @@ url."ssh://git@github.com/".insteadOf = "https://github.com/"
 
 ## How it works
 
-On `activate`, `hat-git` writes one file, `gitconfig`, into the context's state directory
-(`~/.local/state/hat/contexts/<id>/`) and asks `hat` to export `GIT_CONFIG_GLOBAL` pointing at
+On `activate`, `hat-git` writes one file, `gitconfig`, into the hat's state directory
+(`~/.local/state/hat/hats/<id>/`) and asks `hat` to export `GIT_CONFIG_GLOBAL` pointing at
 it. The file looks like this:
 
 ```ini
@@ -73,19 +73,19 @@ it. The file looks like this:
 ```
 
 `GIT_CONFIG_GLOBAL` replaces your global config, so the file includes it first. Your aliases and
-other settings keep working, and the context's settings override them because git lets the last
+other settings keep working, and the hat's settings override them because git lets the last
 value win. This also overrides an `includeIf` in `~/.gitconfig`.
 
 `deactivate` does nothing. `hat` unsets `GIT_CONFIG_GLOBAL`, and the file stays for other shells
-that are in the same context.
+that wear the same hat.
 
 ## Things to know
 
 - **A repository's own config still wins.** `git config user.email ...` inside a repository
-  overrides the context, as it overrides `~/.gitconfig`.
-- **`git config --global` writes to the generated file while a context is active,** and the next
+  overrides the hat, as it overrides `~/.gitconfig`.
+- **`git config --global` writes to the generated file while a hat is worn,** and the next
   activation overwrites it. Edit `~/.gitconfig` directly, or run the command in a shell with no
-  context.
+  hat.
 - **A `GIT_CONFIG_GLOBAL` you set yourself is not included.** The generated file includes the two
   standard locations only.
 - **If `hat-git` fails, `hat` skips it with a warning** and git uses your default identity. Read
@@ -93,12 +93,12 @@ that are in the same context.
 
 ## Without hat
 
-The tool is an ordinary executable. Send it the context as JSON:
+The tool is an ordinary executable. Send it the hat as JSON:
 
 ```sh
 echo '{
   "version": 1,
-  "context": {"id": "acme", "name": "Acme Corp"},
+  "hat": {"id": "acme", "name": "Acme Corp"},
   "config": {"user_email": "you@acme.com"},
   "state_dir": "/tmp/acme"
 }' | hat-git activate
@@ -111,7 +111,7 @@ It prints the environment change it wants:
 ```
 
 The contract is described in the
-[hatrack spec](https://github.com/0xTanvir/hatrack/blob/main/docs/spec/context-schema-and-tool-contract.md).
+[hatrack spec](https://github.com/0xTanvir/hatrack/blob/main/docs/spec/hat-schema-and-tool-contract.md).
 
 ## Develop
 
