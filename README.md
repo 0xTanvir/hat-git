@@ -18,7 +18,14 @@ cargo install --path .
 
 ## Configure
 
-Add a `[tools.git]` section to a hat file in `~/.config/hat/hats/`:
+Add a `[tools.git]` section to a hat with `hat tool`:
+
+```sh
+hat tool add acme git user_name="Your Name" user_email=you@acme.com ssh_key=~/.ssh/acme_ed25519
+```
+
+`hat` checks each key against `hat-git describe`, so a misspelled key is refused there. The
+section it writes in `~/.config/hat/hats/acme.toml` is the same one you can write by hand:
 
 ```toml
 [tools.git]
@@ -110,6 +117,8 @@ It prints the environment change it wants:
 {"env":{"set":{"GIT_CONFIG_GLOBAL":"/tmp/acme/gitconfig"},"unset":[]},"summary":"git identity you@acme.com"}
 ```
 
+`hat-git describe` prints the keys `[tools.git]` takes, as JSON.
+
 The contract is described in the
 [hatrack spec](https://github.com/0xTanvir/hatrack/blob/main/docs/spec/hat-schema-and-tool-contract.md).
 
@@ -127,7 +136,7 @@ cargo clippy --all-targets
 | `src/lib.rs` | `run`, and reading the input from stdin |
 | `src/args.rs` | clap definitions only |
 | `src/contract.rs` | The JSON types of the hat tool contract |
-| `src/settings.rs` | The `[tools.git]` section and how it becomes git config entries |
+| `src/settings.rs` | The `[tools.git]` section, its description, and how it becomes git config entries |
 | `src/gitconfig.rs` | Rendering and writing the git config file |
 | `src/activate.rs` | The `activate` call |
 

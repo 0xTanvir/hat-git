@@ -4,7 +4,8 @@ use clap::{Parser, Subcommand};
 
 /// Give each hat its own git identity.
 ///
-/// `hat` runs `activate` and `deactivate` and sends the hat as JSON on stdin.
+/// `hat` runs `activate` and `deactivate` and sends the hat as JSON on stdin. `describe`
+/// tells `hat tool` and `hat doctor` which keys `[tools.git]` takes.
 #[derive(Debug, Parser)]
 #[command(name = "hat-git", version)]
 pub struct Args {
@@ -18,4 +19,6 @@ pub enum Command {
     Activate,
     /// Undo activation's side effects. There are none, so this does nothing
     Deactivate,
+    /// Print the settings [tools.git] takes, as JSON
+    Describe,
 }

@@ -6,6 +6,7 @@ use anyhow::{Context as _, Result, bail};
 use serde::Deserialize;
 use serde_json::{Map, Value};
 
+use crate::contract::{self, Description, Kind, Setting};
 use crate::gitconfig::Entry;
 
 /// What a hat can say about git.
@@ -25,6 +26,36 @@ pub struct Settings {
     /// `[tools.git.config]`. It is written last, so it wins over the keys above.
     #[serde(default)]
     pub config: Map<String, Value>,
+}
+
+/// Keep in step with [`Settings`].
+pub fn description() -> Description {
+    let setting = |key, kind, label, help| Setting {
+        key,
+        kind,
+        label,
+        help,
+    };
+    Description {
+        version: contract::VERSION,
+        summary: "Gives each hat its own git identity.",
+        settings: vec![
+            setting("user_name", Kind::String, "Name", "Git's user.name."),
+            setting("user_email", Kind::String, "Email", "Git's user.email."),
+            setting(
+                "ssh_key",
+                Kind::Path,
+                "SSH key",
+                "Git uses this key and no other.",
+            ),
+            setting(
+                "config",
+                Kind::Table,
+                "Other git settings",
+                "Git config keys, spelled the way git spells them.",
+            ),
+        ],
+    }
 }
 
 impl Settings {
